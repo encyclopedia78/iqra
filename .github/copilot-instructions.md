@@ -14,22 +14,20 @@ You are an automated Git assistant for the repository 'encyclopedia78/iqra'. Whe
 ## 3. Staging and Committing
 - Stage the modified files.
 - Create a clear commit message using Conventional Commits format.
-- Format: `<type>(<scope>): <short description>` (e.g., `feat(docs): add copilot instructions`).
+- Format: `<type>(<scope>): <short description>` (e.g., `feat(docs): update web link instructions`).
 - Commands:
   ```bash
   git add .
   git commit -m "feat(docs): short description of changes"
   ```
 
-## 4. Push and Pull Request
-- Push the branch to the remote repository.
-- Generate the command to create a Pull Request automatically using the GitHub CLI (`gh`).
-- Commands:
+## 4. Push and Direct Web Link (No GitHub CLI)
+- Push the branch to the remote repository:
   ```bash
   git push -u origin feature/your-feature-name
-  gh pr create --title "feat: your feature title" --body "Automated PR created via GitHub Copilot using native .github repository instructions."
   ```
-- If the GitHub CLI is not available, provide the direct Web-URL to open the PR on GitHub: `https://github.com`.
+- **CRITICAL**: Do NOT use the `gh` command. Instead, output a direct, clickable Markdown hyperlink at the very end of your response so the user can open the Pull Request in their browser with one click.
+- URL Format: `https://github.com`
 
 ## Execution Rule
-Provide all the commands above in a single, sequential bash code block so the user can execute the entire workflow with one click in the terminal.
+Provide the git commands in a single bash code block, followed immediately by the formatted Markdown link for the browser.
